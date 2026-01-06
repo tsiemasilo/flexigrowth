@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlexiGrowth | Catalyst for Progress</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. BRAND VARIABLES --- */
+        :root {
+            --flexi-green: #22d669;       
+            --innovative-blue: #150089;   
+            --leadership-black: #231f20;  
+            --visionary-white: #ffffff;   
+            
+            --bg-body: var(--visionary-white);
+            --bg-surface: #f4f6f8;        
+            --text-main: var(--leadership-black);
+            --text-muted: #595959;        
+            --border-light: #e2e8f0;
+            
+            --container-width: 1280px;
+            --section-spacing: clamp(4rem, 8vw, 8rem);
+        }
+
+        /* --- 2. RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+
+        h1, h2, h3 { font-weight: 700; letter-spacing: -0.03em; color: var(--leadership-black); }
+        h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1.1; margin-bottom: 1.5rem; }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1.5rem; line-height: 1.2; }
+        h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        p { color: var(--text-muted); font-size: clamp(1rem, 1.5vw, 1.125rem); max-width: 60ch; }
+
+        /* --- 3. UTILITIES --- */
+        .container {
+            max-width: var(--container-width);
+            width: min(var(--container-width), 100% - 3rem);
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            transition: 0.3s ease;
+            cursor: pointer;
+            border: none;
+            border-radius: 0;
+            text-align: center;
+        }
+
+        .btn-primary { background: var(--leadership-black); color: var(--visionary-white); }
+        .btn-primary:hover { background: var(--flexi-green); color: var(--leadership-black); }
+        .btn-outline { background: transparent; border: 2px solid var(--leadership-black); color: var(--leadership-black); }
+        .btn-outline:hover { background: var(--leadership-black); color: var(--visionary-white); }
+
+        .brand-mask {
+            clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+        }
+
+        .section-separator {
+            height: clamp(40px, 8vw, 80px);
+            background-color: var(--bg-surface);
+            width: 100%;
+            border-top: 1px solid rgba(0,0,0,0.02);
+            border-bottom: 1px solid rgba(0,0,0,0.02);
+        }
+
+        /* --- 4. HEADER --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .nav-wrapper {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        .logo img { width: 32px; height: 32px; object-fit: contain; }
+
+        .nav-panel { display: flex; align-items: center; gap: 2rem; }
+        nav ul { display: flex; gap: 2rem; }
+        nav a { font-weight: 500; font-size: 0.95rem; }
+        nav a:hover { color: var(--flexi-green); }
+
+        .menu-toggle {
+            display: none; width: 44px; height: 44px; border: 1px solid var(--border-light);
+            background: white; cursor: pointer; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+        }
+        .menu-toggle span { display: block; width: 20px; height: 2px; background: black; transition: 0.3s; }
+
+        /* --- 5. HERO --- */
+        .hero {
+            padding: 180px 0 80px;
+            display: grid; grid-template-columns: 1.2fr 1fr;
+            gap: 4rem; align-items: center;
+        }
+
+        .hero-image-container { position: relative; }
+        .hero-bg-accent {
+            position: absolute; top: 20px; right: -20px;
+            width: 100%; height: 100%;
+            background: var(--flexi-green); z-index: -1;
+        }
+        .hero-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+
+        /* --- 6. CALCULATOR --- */
+        .calc-section { background: white; padding: var(--section-spacing) 0; }
+        .calc-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            background: var(--bg-surface); box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+        }
+        .calc-controls { padding: clamp(2rem, 5vw, 4rem); background: white; }
+        .calc-result-box {
+            background: var(--leadership-black); color: white;
+            padding: clamp(2rem, 5vw, 4rem);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: relative;
+        }
+        .calc-result-box::after {
+            content: ''; position: absolute; bottom: 0; right: 0;
+            width: 50px; height: 50px; background: var(--flexi-green);
+            clip-path: polygon(100% 0, 0% 100%, 100% 100%);
+        }
+
+        input[type=range] { width: 100%; margin: 1.5rem 0; accent-color: var(--flexi-green); cursor: pointer; }
+
+        /* --- 7. IMPACT GALLERY --- */
+        .gallery-section {
+            padding: var(--section-spacing) 2rem;
+            max-width: var(--container-width);
+            width: min(var(--container-width), 100% - 2.5rem);
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            height: 400px;
+            position: relative;
+        }
+
+        .gallery-item:nth-child(odd) img {
+            clip-path: polygon(0 0, 85% 0, 100% 15%, 100% 100%, 15% 100%, 0 85%);
+        }
+        .gallery-item:nth-child(even) img {
+            clip-path: polygon(15% 0, 100% 0, 100% 85%, 85% 100%, 0 100%, 0 15%);
+        }
+
+        /* --- 8. ABOUT US EXPANDED --- */
+        .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+
+        .mv-container {
+            background: var(--leadership-black);
+            position: relative;
+            padding: clamp(2rem, 5vw, 4rem);
+            color: white;
+            overflow: hidden;
+        }
+        
+        .mv-container::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(34, 214, 105, 0.08), transparent 40%);
+            pointer-events: none;
+        }
+
+        .mv-item { position: relative; z-index: 1; }
+        .mv-item:first-child { 
+            margin-bottom: 2rem; 
+            padding-bottom: 2rem; 
+            border-bottom: 1px solid rgba(255,255,255,0.1); 
+        }
+        
+        .mv-label {
+            display: flex; align-items: center; gap: 1rem;
+            color: var(--flexi-green); font-weight: 700; text-transform: uppercase;
+            font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 1rem;
+        }
+        
+        .mv-label svg { width: 20px; height: 20px; }
+        .mv-text { font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.5; color: rgba(255,255,255,0.9); font-weight: 400; }
+
+        /* --- IMPROVED CORE VALUES --- */
+        .values-section {
+            background: #fbfbfb;
+            padding: var(--section-spacing) 0;
+            overflow: hidden;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .value-card {
+            background: white;
+            border: 1px solid var(--border-light);
+            padding: 3rem 2.5rem;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(34, 214, 105, 0.05) 0%, transparent 100%);
+            transform: translateY(100%);
+            transition: 0.5s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--flexi-green);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.06);
+        }
+
+        .value-card:hover::before {
+            transform: translateY(0);
+        }
+
+        .value-card .v-icon {
+            width: 64px; height: 64px;
+            background: var(--leadership-black);
+            color: var(--flexi-green);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 2rem;
+            clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+            transition: 0.5s;
+        }
+
+        .value-card:hover .v-icon {
+            transform: scale(1.1) rotate(-5deg);
+            background: var(--flexi-green);
+            color: var(--leadership-black);
+        }
+
+        .value-card h4 {
+            font-size: 1.35rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .value-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes iconFloat {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0); }
+        }
+
+        .value-card:hover .v-icon svg {
+            animation: iconFloat 2s ease-in-out infinite;
+        }
+
+        /* --- 9. FOOTER --- */
+        footer { background: var(--leadership-black); color: white; padding: 5rem 0 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; }
+        .footer-bottom { border-top: 1px solid #333; margin-top: 4rem; padding-top: 2rem; text-align: center; color: #666; font-size: 0.85rem; }
+
+        /* --- 10. RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 1024px) {
+            .nav-panel {
+                position: fixed; top: 0; right: -100%; width: 300px; height: 100vh;
+                background: white; flex-direction: column; padding: 6rem 2rem;
+                transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            }
+            .nav-panel.open { right: 0; }
+            .nav-panel nav ul { flex-direction: column; gap: 1.5rem; }
+            .menu-toggle { display: flex; z-index: 1001; }
+            .menu-toggle.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+            .menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+            .menu-toggle.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+            .hero, .calc-grid, .split-grid, .footer-grid { grid-template-columns: 1fr; }
+            .values-grid { grid-template-columns: repeat(2, 1fr); }
+            
+            .hero { text-align: center; padding-top: 140px; }
+            .hero-content { order: 2; display: flex; flex-direction: column; align-items: center; }
+            .hero-image-container { order: 1; max-width: 500px; margin: 0 auto; }
+            
+            .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            :root { --section-spacing: 4rem; }
+            .values-grid { grid-template-columns: 1fr; }
+            .calc-result-box #monthlyResult { font-size: 2.5rem; }
+            .gallery-item { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="/" class="logo">
+                <img src="https://static.wixstatic.com/media/f82622_98d7544d8185449b8e1108b0b5248038~mv2.png" alt="FlexiGrowth Logo">
+                FlexiGrowth.
+            </a>
+            <button class="menu-toggle" aria-label="Toggle Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-panel">
+                <nav>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#calculator">Calculator</a></li>
+                        <li><a href="#impact">Our Impact</a></li>
+                        <li><a href="#services">Services</a></li>
+                    </ul>
+                </nav>
+                <div class="nav-actions" style="display: flex; gap: 1rem;">
+                    <button class="btn btn-outline" onclick="openWhatsApp()">Enquire</button>
+                    <button class="btn btn-primary" onclick="openApp()">Client Login</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="container hero">
+            <div class="hero-content">
+                <span style="color: var(--flexi-green); font-weight: 700; letter-spacing: 2px; font-size: 0.9rem; text-transform: uppercase;">Catalyst for Progress</span>
+                <h1>Growth starts with intention.</h1>
+                <p>We are a universal brand hub that empowers people and businesses to grow, innovate, and lead with purpose.</p>
+                <div style="margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: inherit;">
+                    <button class="btn btn-primary" onclick="openApp()">Apply for Funding</button>
+                    <button class="btn btn-outline" onclick="document.getElementById('services').scrollIntoView()">Explore Loans</button>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <div class="hero-bg-accent brand-mask"></div>
+                <img src="https://static.wixstatic.com/media/f82622_54cb5960ce114d05a6ad0a4210c1525e~mv2.png?q=80&w=1000" alt="Entrepreneur" class="hero-img brand-mask">
+            </div>
+        </section>
+
+        <!-- Divider 1 -->
+        <div class="section-separator"></div>
+
+        <!-- About Section -->
+        <section id="about" style="padding: var(--section-spacing) 0;">
+            <div class="container">
+                <div class="split-grid">
+                    <div>
+                        <span style="color: var(--flexi-green); font-weight: 700; text-transform: uppercase;">Who We Are</span>
+                        <h2 style="margin-top: 1rem;">Restoring dignity through financial inclusion.</h2>
+                        <p style="margin-bottom: 1.25rem;">Flex Growth Financial Services is a mission-driven lending institution focused on enabling financial access and business sustainability for entrepreneurs, micro-enterprises, and MSMEs, particularly in <strong>South Africa’s graduates/alumni, underserved township, rural, and informal markets.</strong></p>
+                        <p style="margin-bottom: 1.25rem;">As the funding arm of a broader business development ecosystem that includes <strong>Growth Vista</strong> (accounting) and <strong>Bamboo Institute</strong> (skills training), we deliver growth-ready entrepreneurs equipped with capital, compliance, and capability.</p>
+                        <p>We bridge the gap left by traditional institutions by offering flexible funding solutions linked to education and strategic growth support.</p>
+                    </div>
+                    
+                    <div class="mv-container brand-mask">
+                        <div class="mv-item">
+                            <div class="mv-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                                Our Mission
+                            </div>
+                            <div class="mv-text">
+                                To empower entrepreneurs, micro-enterprises, and MSMEs, particularly in graduates/alumni, underserved, rural, and township communities with <span style="color: var(--flexi-green);">fast, accessible, and flexible</span> financial solutions tailored to their unique needs.
+                            </div>
+                        </div>
+                        <div class="mv-item">
+                            <div class="mv-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16l4-4-4-4M8 12h8"/></svg>
+                                Our Vision
+                            </div>
+                            <div class="mv-text">
+                                To become one of South Africa’s <span style="color: var(--flexi-green);">leading providers</span> of inclusive, innovative, and technology-driven financial solutions designed specifically for entrepreneurs and micro-enterprises to grow with dignity.
+                            </div>
+                        </div>
+                        <div style="position: absolute; bottom: 0; right: 0; width: 60px; height: 60px; background: var(--flexi-green); clip-path: polygon(100% 0, 0% 100%, 100% 100%);"></div>
+                    </div>
+                </div>
+
+                <!-- Core Values Section (REIMAGINED) -->
+                <div class="values-grid">
+                    <!-- Empowerment -->
+                    <div class="value-card brand-mask">
+                        <div class="v-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h4>Entrepreneurial Empowerment</h4>
+                        <p>Enabling small businesses to access capital, tools, and mentorship to <strong>start, stabilize, and scale.</strong></p>
+                    </div>
+
+                    <!-- Transparency -->
+                    <div class="value-card brand-mask">
+                        <div class="v-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </div>
+                        <h4>Transparency</h4>
+                        <p>Upholding <strong>ethical, clear, and honest</strong> financial practices in every single transaction we process.</p>
+                    </div>
+
+                    <!-- Financial Inclusion -->
+                    <div class="value-card brand-mask">
+                        <div class="v-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h4>Financial Inclusion</h4>
+                        <p>Serving traders and township entrepreneurs <strong>often excluded</strong> by traditional banking institutions.</p>
+                    </div>
+
+                    <!-- Flexibility -->
+                    <div class="value-card brand-mask">
+                        <div class="v-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg>
+                        </div>
+                        <h4>Flexibility</h4>
+                        <p>Offering loan structures and repayment schedules <strong>tailored to seasonal</strong> and informal income cycles.</p>
+                    </div>
+
+                    <!-- Speed -->
+                    <div class="value-card brand-mask">
+                        <div class="v-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </div>
+                        <h4>Speed & Efficiency</h4>
+                        <p>Leveraging technology to ensure <strong>rapid loan decisions</strong>, disbursements, and elite customer service.</p>
+                    </div>
+
+                    <!-- Community -->
+                    <div class="value-card brand-mask">
+                        <div class="v-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h4>Community Growth</h4>
+                        <p>Strengthening grassroots economies through collaborative <strong>stokvel and cooperative</strong> models.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divider 2 -->
+        <div class="section-separator"></div>
+
+        <!-- Calculator Section -->
+        <section id="calculator" class="calc-section">
+            <div class="container">
+                <div class="calc-grid">
+                    <div class="calc-controls">
+                        <h2>Estimate Your Repayment</h2>
+                        <p>Transparent pricing with no hidden fees. Use the sliders to plan your growth strategy effectively.</p>
+                        <div style="margin-top: 2.5rem;">
+                            <div style="display:flex; justify-content:space-between; font-weight:700;">
+                                <label>Loan Amount</label>
+                                <span id="amountDisplay" style="color:var(--innovative-blue);">R 15,000</span>
+                            </div>
+                            <input type="range" id="loanAmount" min="2000" max="50000" step="500" value="15000" oninput="updateCalculator()">
+                        </div>
+                        <div style="margin-top: 2rem;">
+                            <div style="display:flex; justify-content:space-between; font-weight:700;">
+                                <label>Duration</label>
+                                <span id="durationDisplay" style="color:var(--innovative-blue);">12 Months</span>
+                            </div>
+                            <input type="range" id="loanDuration" min="3" max="24" step="1" value="12" oninput="updateCalculator()">
+                        </div>
+                    </div>
+                    <div class="calc-result-box">
+                        <span style="text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; opacity: 0.8;">Estimated Monthly Repayment</span>
+                        <div id="monthlyResult" style="font-size: 3.5rem; font-weight: 700; margin: 1rem 0;">R 0</div>
+                        <button class="btn" style="background: white; color: black; width: 100%;" onclick="openApp()">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Section -->
+        <section id="impact" class="gallery-section">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+                <span style="color: var(--flexi-green); font-weight: 700;">OUR COMMUNITY</span>
+                <h2>Small steps create big momentum.</h2>
+                <p>Celebrating the diverse thinkers and bold doers who turn challenges into opportunities.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://static.wixstatic.com/media/f82622_b061a0f700b842d1846d6e884ab813f2~mv2.png?q=80&w=800&auto=format&fit=crop" alt="Small business owner" style="width:100%; height:100%; object-fit:cover;">
+                    <h3 style="margin-top: 1rem; font-size: 1.25rem;">Micro-Enterprise</h3>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://static.wixstatic.com/media/f82622_2317bbcd85db48568ef3b9982789c058~mv2.jpeg?q=80&w=800&auto=format&fit=crop" alt="Team meeting" style="width:100%; height:100%; object-fit:cover;">
+                    <h3 style="margin-top: 1rem; font-size: 1.25rem;">Stokvel Groups</h3>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://static.wixstatic.com/media/f82622_f698fe670d824f5a98d80554601d67dc~mv2.png?q=80&w=800&auto=format&fit=crop" alt="Woman using phone" style="width:100%; height:100%; object-fit:cover;">
+                    <h3 style="margin-top: 1rem; font-size: 1.25rem;">Digital Access</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section">
+            <div class="container split-grid">
+                <div>
+                    <h2>Integrated Empowerment Model</h2>
+                    <p style="margin-bottom: 2rem;">FlexGrowth provides more than just credit—we offer an integrated financial model tailored for SMMEs in underserved markets.</p>
+                    <ul style="display: grid; gap: 1rem;">
+                        <li><span style="color: var(--flexi-green); margin-right: 0.8rem;">✔</span> <strong>Lending Services:</strong> SME, Inventory, and Cash Flow loans.</li>
+                        <li><span style="color: var(--flexi-green); margin-right: 0.8rem;">✔</span> <strong>Embedded Compliance:</strong> Bookkeeping support via Growth Vista.</li>
+                        <li><span style="color: var(--flexi-green); margin-right: 0.8rem;">✔</span> <strong>Targeted Training:</strong> Mentorship through Bamboo Institute.</li>
+                        <li><span style="color: var(--flexi-green); margin-right: 0.8rem;">✔</span> <strong>Emergency Support:</strong> Education, Housing, and Funeral loans.</li>
+                    </ul>
+                </div>
+                <div style="position: relative;">
+                    <div style="background: var(--leadership-black); width: 100%; height: clamp(300px, 40vh, 400px);" class="brand-mask"></div>
+                    <div style="position: absolute; top: -20px; left: -20px; width: 80px; height: 80px; background: var(--flexi-green); z-index: 1;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h3>FlexiGrowth.</h3>
+                <p style="color: #a3a3a3; margin-top: 1rem;">Transforming ideas into impactful brands and fostering a culture of adaptability across Africa.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1.5rem;">Get in Touch</h4>
+                <ul style="color: #a3a3a3; line-height: 2;">
+                    <li>Email: support@flexigrowth.co.za</li>
+                    <li>WhatsApp: +27 71 234 5678</li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1.5rem;">Quick Links</h4>
+                <ul style="color: #a3a3a3; line-height: 2;">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 FlexiGrowth Financial Services. An Authorized Financial Services Provider.
+        </div>
+    </footer>
+
+    <script>
+        function updateCalculator() {
+            const amount = parseInt(document.getElementById('loanAmount').value);
+            const months = parseInt(document.getElementById('loanDuration').value);
+            document.getElementById('amountDisplay').textContent = `R ${amount.toLocaleString()}`;
+            document.getElementById('durationDisplay').textContent = `${months} Months`;
+            const monthly = (amount * 1.08) / months; 
+            document.getElementById('monthlyResult').textContent = `R ${Math.ceil(monthly).toLocaleString()}`;
+        }
+
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navPanel = document.querySelector('.nav-panel');
+        
+        menuToggle.addEventListener('click', () => {
+            const open = navPanel.classList.toggle('open');
+            menuToggle.classList.toggle('is-open', open);
+            document.body.style.overflow = open ? 'hidden' : 'auto';
+        });
+
+        function openApp() { window.open('https://app.flexigrowth.co.za', '_blank'); }
+        function openWhatsApp() { window.open('https://wa.me/27712345678', '_blank'); }
+        
+        updateCalculator();
+    </script>
+</body>
+</html>
